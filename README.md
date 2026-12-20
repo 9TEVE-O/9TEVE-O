@@ -1,103 +1,129 @@
-<div align="center">
-
-<img src="assets/hero/garden-banner.webp" alt="A floating digital garden with glowing golden seedling, turquoise waterfalls and subtle circuitry between deep teal and warm cream" width="100%" />
+<p align="center">
+  <img src="assets/hero/garden-banner.webp" alt="The garden — a floating digital garden with a glowing golden seedling" width="100%">
+</p>
 
 # Steven Lees
 
-**9TEVE-O · AI Gardener · Developer · Founder, LAB AI & Tech Solutions**
+**9TEVE-O · AI Gardener · Developer · Founder, LAB AI & TECH SOLUTIONS**
 
-*Building AI that can be questioned.*
+<p align="center">
+  <img src="assets/profile-hero.svg" alt="Steven Lees, AI Gardener. Plant something. Watch it grow. Cut what isn't useful. Keep what works." width="100%">
+</p>
 
-[Selected projects](#selected-projects) · [Writing](#writing--research) · [How I work](#how-i-work)
-
-</div>
+<p align="center">
+  <a href="https://9teve-o.github.io/steven-lees-personal-wiki/"><strong>Personal wiki →</strong></a>
+  ·
+  <a href="https://9teve-o.github.io/steven-lees-personal-wiki/#walk-in-space">The room</a>
+  ·
+  <a href="https://9teve-o.github.io/steven-lees-personal-wiki/#evidence-before-authority">How I check the work</a>
+  ·
+  <a href="https://9teve-o.github.io/steven-lees-personal-wiki/#books">Books</a>
+</p>
 
 ## Live now
 
-**[Personal wiki](https://9teve-o.github.io/steven-lees-personal-wiki/)** — my working notebook, live and operating. 17 public pages: the work, the research and the writing, with drafts and holds labelled as what they are.
+**[Personal wiki](https://9teve-o.github.io/steven-lees-personal-wiki/)** — my working notebook, live and operating. 17 public pages covering current projects, research and writing, clearly labelled so you can tell what's finished, what's in progress and what's still being tested.
 
-Start with **[the room](https://9teve-o.github.io/steven-lees-personal-wiki/#walk-in-space)**, **[evidence before authority](https://9teve-o.github.io/steven-lees-personal-wiki/#evidence-before-authority)** — plain words, checked claims, nothing published without my approval of the exact version shown.
-
+Start with **[the room](https://9teve-o.github.io/steven-lees-personal-wiki/#walk-in-space)** or **[evidence before authority](https://9teve-o.github.io/steven-lees-personal-wiki/#evidence-before-authority)** — plain words, checked claims, nothing published without my approval of the exact version shown.
 
 ## A little about me
 
-I have a habit of becoming interested in the parts of technology that everyone else walks past.
+I have a habit of becoming interested in the parts of technology that everyone else walks past. The awkward handoff. The missing document. The model that sounds certain when it shouldn't. I like pulling systems apart, working out what they're actually doing, and rebuilding them so they work for the people using them.
 
-The awkward handoff. The missing document. The model that sounds certain when it shouldn't. The workflow that takes twelve steps because nobody stopped to ask why there were twelve steps.
-
-So I pull things apart.
-
-Sometimes it's a system. Sometimes it's a process. Sometimes it's three models, six documents, a half-finished idea and one person who knows where everything is. Then I start putting it back together.
-
-My work moves between software development, AI research, document intelligence, retrieval, automation and creative technology. I came to it through operations, public safety, compliance, events and music, which taught me to notice what breaks quietly and what people actually do when the procedure says something else.
+My work sits across software development, AI research, document intelligence, retrieval, automation and creative technology. Before this I worked in operations, public safety, compliance, events and music — which is probably why I care as much about the handoff and the paperwork as the model.
 
 I call myself an **AI Gardener** because that's mostly what the work feels like: plant something, watch it grow, cut out what isn't useful, and keep the parts that work.
 
-## Selected projects
+AI can sound confident and still be wrong. So I don't just build it and hope. I test the result, fix what fails, test it again, and only then put it in front of people.
 
-Five public repositories representing software, experiments and tools. A repository's presence here is not a claim that it's production-ready.
+> **I want to be able to check it.**
+>
+> If I can't show you how something was tested, I won't ask you to trust it.
 
-### AI engineering & document intelligence
-
-**[ASPRON · Safe Intake](https://github.com/9TEVE-O/ASPRON-)**  
-A browser-based proof of concept for bounded information processing, safer intake, redaction and human-controlled review.
-
-**[AI Policy & Terms Analyzer](https://github.com/9TEVE-O/AI-Policy-Terms-Analyzer)**  
-Python tooling that extracts technical and operational signals from public policies, terms of service and privacy pages for structured human review.
-
-**[Google Drive Organiser](https://github.com/9TEVE-O/Google-Drive-Organiser)**  
-A React and Express application exploring Google Workspace organisation, AI-assisted file management and productivity workflows.
-
-### Applications & creative technology
-
-**[Still Wild Garden](https://github.com/9TEVE-O/Still-Wild-Garden)**  
-A quiet pixel garden designed to develop at its own pace. No tasks, scores, streaks or punishment for leaving. An experiment in more considerate digital experiences.
-
-**[KinSync](https://github.com/9TEVE-O/KinSync)**  
-A TypeScript family-coordination application scaffold with a Next.js frontend, Express API and separated supporting services. Still under development.
-
-[Browse my public repositories](https://github.com/9TEVE-O?tab=repositories)
-
-## Writing & research
-
-Some pieces are technical notes. Others are essays about people, music and technology. I try to separate what has been demonstrated from what merely sounds convincing.
-
-### AI, evaluation & software
-
-- **[Ending Vibe-Based AI: Building Deterministic Evaluation Gates for Production LLMs](writing/ending-vibe-based-ai.md)** · Technical note on explicit acceptance criteria and release decisions.
-- **[20 AI Instructions I Actually Use](https://subzteveo.substack.com/p/20-ai-instructions-i-actually-use)** · Sep 2026 · Practical controls for reliable AI workflows.
-- **[How to read an AI launch announcement](https://subzteveo.substack.com/p/how-to-read-an-ai-launch-announcement)** · Jun 2026 · Distinguishing claims, testimonials and tested results.
-- **[Technology Is Still Archaic Without Wisdom](https://subzteveo.substack.com/p/technology-is-still-archaic-without)** · May 2026 · When sophisticated technology still asks too much of people.
-- **[We're Talking to Rectangles](https://subzteveo.substack.com/p/were-talking-to-rectangles)** · May 2026 · Voice, making things and the strange experience of talking with AI.
-
-### Music, creative industries & human experience
-
-- **[The Music Industry's Real Data Problem Is Time](https://subzteveo.substack.com/p/the-music-industrys-real-data-problem)** · Apr 2026 · Temporal reasoning and music information.
-- **[Spotify’s AI Coding Shift Is Not Really About Code](https://subzteveo.substack.com/p/spotifys-ai-coding-shift-is-not-really)** · May 2026 · AI infrastructure and the music industry's visibility into platforms.
-- **[QLD AI Festival 2026: Is the music industry actually in the room?](https://subzteveo.substack.com/p/qld-ai-festival-2026-is-the-music)** · May 2026 · Whose interests are represented in AI discussions?
-- **[The Garden Can Wait](https://subzteveo.substack.com/p/the-garden-can-wait)** · Jun 2026 · Music, memory and attention.
-- **[I Thought I Was Building It for Her](https://subzteveo.substack.com/p/i-thought-i-was-building-it-for-her)** · Jul 2026 · Why making things matters, even when the first version is rough.
-
-[Read The Almost Useful Project on Substack](https://subzteveo.substack.com/)
+<p align="center"><img src="assets/evidence-board.svg" alt="How I check the work: start with the real problem, decide what fixed means first, test it again independently, make sure nothing else broke, final check on a real phone. Five checks, then it can go live." width="100%"></p>
 
 ## How I work
 
-**Question → Research → Prototype → Test → Prune → Verify → Document**
+<p align="center"><img src="assets/operating-system.svg" alt="How I work: find the problem, define done, build it, prove it, I sign off, go live" width="100%"></p>
 
-I'm interested in the distance between something appearing to work and having enough evidence to trust it. That means examining sources, assumptions, failure cases, permissions and where a human needs to make the decision.
+AI tools help me move fast. They don't make the final call — I do.
 
-Not every problem needs another agent, framework or layer of automation. Sometimes the best improvement is removing something.
+- **Start with the real problem, and the exact version.** I check the original work itself, not a summary of it.
+- **Decide what "good" means before building or fixing.** The bar is set first, and it doesn't move after the result comes in.
+- **One lead builds it.** One job, one owner, no parallel versions of the same thing.
+- **A different checker checks it.** Whoever built it is never the only one who verifies it. The original problem gets run again, then I try to break it and look for side effects.
+- **Fix it and test again.** If it fails, it gets fixed and rechecked. If something can't be established, I say so plainly instead of guessing.
+- **I approve the exact finished version.** Nothing is posted, published, merged, put live or paid for without that approval — and approving one step is not approving the next.
 
-## LAB AI & Tech Solutions
+That is how you get the speed of AI without handing it the keys.
 
-Alongside my independent work, I'm developing **LAB AI & Tech Solutions** around a practical question: how do we make complex technology genuinely useful to the people working with it?
+I use several AI tools, each for what it does best — coordinating the work, deep writing and engineering, research, an outside angle, coding, and checking. Every job has one lead, the tool that builds something is never the only one that checks it, and I make every final decision.
 
-My focus includes AI-assisted workflows, document intelligence, automation and software development, with clear boundaries and human judgement.
+## Selected projects
+
+Real projects, honestly labelled. Being listed here doesn't make something production-ready — some are proofs of concept, some are still under development, and I say which is which.
+
+- **[Still Wild Garden](https://github.com/9TEVE-O/Still-Wild-Garden)** — a quiet pixel garden designed to develop at its own pace. No tasks, scores, streaks or punishment for leaving. An experiment in more considerate digital experiences.
+- **[ASPRON · Safe Intake](https://github.com/9TEVE-O/ASPRON-)** — takes in sensitive information safely, hides what should stay private, and leaves the final call to a person. Browser proof of concept.
+- **[AI Policy & Terms Analyzer](https://github.com/9TEVE-O/AI-Policy-Terms-Analyzer)** — reads policies and terms and pulls out what matters, so a person can review it properly.
+- **[Google Drive Organiser](https://github.com/9TEVE-O/Google-Drive-Organiser)** — Google Workspace organisation and AI-assisted file management.
+- **[KinSync](https://github.com/9TEVE-O/KinSync)** — family-coordination application, still under development.
+
+[Browse my public repositories →](https://github.com/9TEVE-O?tab=repositories)
+
+## Writing & books
+
+Technical notes, plus essays on people, music and technology. The aim is the same either way: separate demonstrated results from convincing-sounding claims.
+
+*AI, evaluation & software*
+
+- **[Ending Vibe-Based AI](writing/ending-vibe-based-ai.md)** — decide what good means first, then test against it — no going on vibes.
+- **[20 AI Instructions I Actually Use](https://subzteveo.substack.com/p/20-ai-instructions-i-actually-use)** (Sep 2026) — practical controls for reliable AI workflows.
+- **[How to read an AI launch announcement](https://subzteveo.substack.com/p/how-to-read-an-ai-launch-announcement)** (Jun 2026) — claims, testimonials and tested results, separated.
+- **[Technology Is Still Archaic Without Wisdom](https://subzteveo.substack.com/p/technology-is-still-archaic-without)** (May 2026)
+- **[We're Talking to Rectangles](https://subzteveo.substack.com/p/were-talking-to-rectangles)** (May 2026) — voice, making things, talking with AI.
+
+*Music, creative industries & human experience*
+
+- **[The Music Industry's Real Data Problem Is Time](https://subzteveo.substack.com/p/the-music-industrys-real-data-problem)** (Apr 2026)
+- **[Spotify's AI Coding Shift Is Not Really About Code](https://subzteveo.substack.com/p/spotifys-ai-coding-shift-is-not-really)** (May 2026)
+- **[QLD AI Festival 2026: Is the music industry actually in the room?](https://subzteveo.substack.com/p/qld-ai-festival-2026-is-the-music)** (May 2026)
+- **[The Garden Can Wait](https://subzteveo.substack.com/p/the-garden-can-wait)** (Jun 2026) — music, memory and attention.
+- **[I Thought I Was Building It for Her](https://subzteveo.substack.com/p/i-thought-i-was-building-it-for-her)** (Jul 2026)
+
+[Read The Almost Useful Project on Substack →](https://subzteveo.substack.com/)
+
+<p align="center"><img src="assets/books-shelf.svg" alt="Nine books: WTF; Beyond the Prompt; How to Operate AI; The Design Playbook; Start Small. Check Twice.; The Gemini Notebook Playbook; The Question Beneath the Question; Publishing and Marketing Playbooks; The Evidence Between Working And Trust" width="100%"></p>
+
+1. *WTF*
+2. *Beyond the Prompt*
+3. *How to Operate AI*
+4. *The Design Playbook*
+5. *Start Small. Check Twice.*
+6. *The Gemini Notebook Playbook*
+7. *The Question Beneath the Question*
+8. *Publishing and Marketing Playbooks*
+9. *The Evidence Between Working And Trust*
+
+All nine are on the [books page](https://9teve-o.github.io/steven-lees-personal-wiki/#books).
+
+<p align="center"><img src="assets/lab-prism.svg" alt="LAB AI & TECH SOLUTIONS — Make AI yours. One idea in, practical tools out: workflows, software, systems." width="100%"></p>
+
+## LAB AI & TECH SOLUTIONS
+
+**Make AI yours. Intelligent systems. Custom software. Technology built around you. From your first AI workflow to an intelligent operating system of your own.**
+
+I build practical AI for your business, around how you already work, tested before anyone relies on it. I start with what you already have, fix what matters, and only build something new when it will genuinely help. Every job is quoted directly — [contact me for a quote](#connect).
 
 ## Connect
 
 I like comparing notes with people who are curious enough to build something and careful enough to test it.
 
-[GitHub](https://github.com/9TEVE-O) · [The Almost Useful Project](https://subzteveo.substack.com/)
+[GitHub](https://github.com/9TEVE-O) · [The Almost Useful Project on Substack](https://subzteveo.substack.com/) · [Instagram @steveo_lees](https://www.instagram.com/steveo_lees/) · [X @aigardeneraus](https://x.com/aigardeneraus) · [LinkedIn](https://www.linkedin.com/in/steven-lees-286585b7)
 
-*Build things. Break things carefully. Learn in public. Keep what grows.*
+---
+
+<p align="center">
+  <em>Build things. Break things carefully. Learn in public. Keep what grows.</em><br>
+  <strong>steven lees</strong> · LAB AI &amp; TECH SOLUTIONS
+</p>
