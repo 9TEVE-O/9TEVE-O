@@ -8,7 +8,7 @@
 
 Plant something. Watch it grow. Cut what isn't useful. Keep what works.
 
-[Live now](#live-now) · [Selected projects](#selected-projects) · [Writing](#writing--research) · [Nine books](#nine-books) · [How I work](#how-i-work) · [LAB](#lab-ai--tech-solutions) · [Connect](#connect)
+[Live now](#live-now) · [How I work](#how-i-work) · [Selected projects](#selected-projects) · [Nine books](#nine-books) · [Writing](#writing--research) · [LAB](#lab-ai--tech-solutions) · [Connect](#connect)
 
 </div>
 
@@ -17,6 +17,8 @@ Plant something. Watch it grow. Cut what isn't useful. Keep what works.
 **[Personal wiki](https://9teve-o.github.io/steven-lees-personal-wiki/)** — my working notebook, live and operating. 17 public pages: the work, the research and the writing, with drafts and holds labelled as what they are.
 
 Start with **[the room](https://9teve-o.github.io/steven-lees-personal-wiki/#walk-in-space)** and **[evidence before authority](https://9teve-o.github.io/steven-lees-personal-wiki/#evidence-before-authority)** — plain words, checked claims, nothing published without my approval of the exact version shown.
+
+---
 
 ## A little about me
 
@@ -29,6 +31,20 @@ So I pull things apart. Sometimes it's a system. Sometimes it's a process. Somet
 My work moves between software development, AI research, document intelligence, retrieval, automation and creative technology. I came to it through operations, public safety, compliance, events and music, which taught me to notice what breaks quietly and what people actually do when the procedure says something else.
 
 I call myself an **AI Gardener** because that's mostly what the work feels like: plant something, watch it grow, cut out what isn't useful, and keep the parts that work.
+
+---
+
+## How I work
+
+<p align="center"><img src="assets/operating-system.svg" alt="How I work: find the problem, define done, build it, prove it, I sign off, go live" width="100%"></p>
+
+**Question → Research → Prototype → Test → Prune → Verify → Document**
+
+I'm interested in the distance between something appearing to work and having enough evidence to trust it. That means examining sources, assumptions, failure cases, permissions and where a human needs to make the decision.
+
+Not every problem needs another agent, framework or layer of automation. Sometimes the best improvement is removing something.
+
+---
 
 ## Selected projects
 
@@ -49,6 +65,16 @@ Five public repositories representing software, experiments and tools. A reposit
 **[KinSync](https://github.com/9TEVE-O/KinSync)** — a TypeScript family-coordination application scaffold with a Next.js frontend, Express API and separated supporting services. Still under development.
 
 [Browse my public repositories](https://github.com/9TEVE-O?tab=repositories)
+
+---
+
+## Nine books
+
+<p align="center"><img src="assets/books-shelf.svg" alt="Nine books by Steven Lees: WTF, Beyond the Prompt, How to Operate AI, The Design Playbook, Start Small Check Twice, The Gemini Notebook Playbook, The Question Beneath the Question, Publishing and Marketing Playbooks, The Evidence Between Working And Trust" width="100%"></p>
+
+*WTF* · *Beyond the Prompt* · *How to Operate AI* · *The Design Playbook* · *Start Small. Check Twice.* · *The Gemini Notebook Playbook* · *The Question Beneath the Question* · *Publishing and Marketing Playbooks* · *The Evidence Between Working And Trust*
+
+---
 
 ## Writing & research
 
@@ -72,21 +98,7 @@ Some pieces are technical notes. Others are essays about people, music and techn
 
 [Read The Almost Useful Project on Substack](https://subzteveo.substack.com/)
 
-## Nine books
-
-<p align="center"><img src="assets/books-shelf.svg" alt="Nine books by Steven Lees: WTF, Beyond the Prompt, How to Operate AI, The Design Playbook, Start Small Check Twice, The Gemini Notebook Playbook, The Question Beneath the Question, Publishing and Marketing Playbooks, The Evidence Between Working And Trust" width="100%"></p>
-
-*WTF* · *Beyond the Prompt* · *How to Operate AI* · *The Design Playbook* · *Start Small. Check Twice.* · *The Gemini Notebook Playbook* · *The Question Beneath the Question* · *Publishing and Marketing Playbooks* · *The Evidence Between Working And Trust*
-
-## How I work
-
-<p align="center"><img src="assets/operating-system.svg" alt="How I work: find the problem, define done, build it, prove it, I sign off, go live" width="100%"></p>
-
-**Question → Research → Prototype → Test → Prune → Verify → Document**
-
-I'm interested in the distance between something appearing to work and having enough evidence to trust it. That means examining sources, assumptions, failure cases, permissions and where a human needs to make the decision.
-
-Not every problem needs another agent, framework or layer of automation. Sometimes the best improvement is removing something.
+---
 
 ## LAB AI & TECH SOLUTIONS
 
@@ -95,6 +107,8 @@ Not every problem needs another agent, framework or layer of automation. Sometim
 > Make AI yours. Intelligent systems. Custom software. Technology built around you. From your first AI workflow to an intelligent operating system of your own.
 
 Alongside my independent work, I'm developing **LAB AI & TECH SOLUTIONS** around a practical question: how do we make complex technology genuinely useful to the people working with it? Every job is quoted directly — [contact me](#connect) for a quote.
+
+---
 
 ## Connect
 
