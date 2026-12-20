@@ -12,6 +12,13 @@
 
 </div>
 
+## Live now
+
+**[Personal wiki](https://9teve-o.github.io/steven-lees-personal-wiki/)** — my working notebook, live and operating. 18 public pages: the work, the research and the writing, with drafts and holds labelled as what they are.
+
+Start with **[the room](https://9teve-o.github.io/steven-lees-personal-wiki/#walk-in-space)**, **[evidence before authority](https://9teve-o.github.io/steven-lees-personal-wiki/#evidence-before-authority)** or **[no ai slop](https://9teve-o.github.io/steven-lees-personal-wiki/#no-ai-slop)** — plain words, checked claims, nothing published without my approval of the exact version shown.
+
+
 ## A little about me
 
 I have a habit of becoming interested in the parts of technology that everyone else walks past.
