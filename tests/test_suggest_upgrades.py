@@ -1,6 +1,7 @@
 """Tests for the suggest-upgrades feature."""
 from __future__ import annotations
 
+import dataclasses
 from unittest.mock import MagicMock
 
 import pytest
@@ -15,10 +16,24 @@ from able_to_answer.suggest_upgrades.models import Suggestion
 # Fixtures / helpers
 # ─────────────────────────────────────────────────────────────────────────────
 
+TEST_API_KEY = "test-key-not-a-real-secret"
+AUTH = {"X-API-Key": TEST_API_KEY}
+
+
 @pytest.fixture()
 def api_client():
     """TestClient backed by the full FastAPI app."""
     yield TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _configured_api_key(monkeypatch):
+    """Give the router a known API key unless a test overrides it."""
+    monkeypatch.setattr(
+        su_router_module,
+        "settings",
+        dataclasses.replace(su_router_module.settings, api_key=TEST_API_KEY),
+    )
 
 
 def _mock_ops_client(
@@ -172,6 +187,7 @@ def test_suggest_upgrades_auto_push_creates_pr(api_client, monkeypatch):
     resp = api_client.post(
         "/v1/github/suggest-upgrades",
         json={"repo": "org/repo", "auto_push": True},
+        headers=AUTH,
     )
     assert resp.status_code == 200
     data = resp.json()
@@ -186,6 +202,7 @@ def test_suggest_upgrades_auto_push_without_token_returns_422(api_client, monkey
     resp = api_client.post(
         "/v1/github/suggest-upgrades",
         json={"repo": "org/repo", "auto_push": True},
+        headers=AUTH,
     )
     assert resp.status_code == 422
     assert "ATA_GITHUB_TOKEN" in resp.json()["detail"]
@@ -199,6 +216,7 @@ def test_suggest_upgrades_auto_push_github_api_error_returns_502(api_client, mon
     resp = api_client.post(
         "/v1/github/suggest-upgrades",
         json={"repo": "org/repo", "auto_push": True},
+        headers=AUTH,
     )
     assert resp.status_code == 502
     assert "GitHub API error" in resp.json()["detail"]
@@ -226,8 +244,95 @@ def test_suggest_upgrades_auto_push_commits_implementable_suggestions(api_client
     resp = api_client.post(
         "/v1/github/suggest-upgrades",
         json={"repo": "org/repo", "focus": "all", "auto_push": True},
+        headers=AUTH,
     )
     assert resp.status_code == 200
     # At least one create_or_update_file call should have been made because
     # the "all" focus set includes suggestions with file paths.
     assert mock.create_or_update_file.call_count >= 1
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Auth on auto_push (write path)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _assert_no_github_writes(mock: MagicMock) -> None:
+    mock.get_file_contents.assert_not_called()
+    mock.create_branch.assert_not_called()
+    mock.create_or_update_file.assert_not_called()
+    mock.create_pull_request.assert_not_called()
+
+
+def test_auto_push_without_api_key_returns_401(api_client, monkeypatch):
+    mock = _mock_ops_client(has_token=True)
+    monkeypatch.setattr(su_router_module, "gh_ops_client", mock)
+
+    resp = api_client.post(
+        "/v1/github/suggest-upgrades",
+        json={"repo": "org/repo", "auto_push": True},
+    )
+    assert resp.status_code == 401
+    assert resp.headers["www-authenticate"] == "ApiKey"
+    _assert_no_github_writes(mock)
+
+
+def test_auto_push_with_wrong_api_key_returns_401(api_client, monkeypatch):
+    mock = _mock_ops_client(has_token=True)
+    monkeypatch.setattr(su_router_module, "gh_ops_client", mock)
+
+    resp = api_client.post(
+        "/v1/github/suggest-upgrades",
+        json={"repo": "org/repo", "auto_push": True},
+        headers={"X-API-Key": "wrong-key"},
+    )
+    assert resp.status_code == 401
+    _assert_no_github_writes(mock)
+
+
+def test_auto_push_with_empty_api_key_header_returns_401(api_client, monkeypatch):
+    mock = _mock_ops_client(has_token=True)
+    monkeypatch.setattr(su_router_module, "gh_ops_client", mock)
+
+    resp = api_client.post(
+        "/v1/github/suggest-upgrades",
+        json={"repo": "org/repo", "auto_push": True},
+        headers={"X-API-Key": ""},
+    )
+    assert resp.status_code == 401
+    _assert_no_github_writes(mock)
+
+
+@pytest.mark.parametrize("server_key", [None, ""])
+def test_auto_push_refused_when_server_key_not_configured(api_client, monkeypatch, server_key):
+    """Fail closed: with no ATA_API_KEY set, no caller can push, whatever they send."""
+    monkeypatch.setattr(
+        su_router_module,
+        "settings",
+        dataclasses.replace(su_router_module.settings, api_key=server_key),
+    )
+    mock = _mock_ops_client(has_token=True)
+    monkeypatch.setattr(su_router_module, "gh_ops_client", mock)
+
+    resp = api_client.post(
+        "/v1/github/suggest-upgrades",
+        json={"repo": "org/repo", "auto_push": True},
+        headers={"X-API-Key": ""},
+    )
+    assert resp.status_code == 503
+    assert "ATA_API_KEY" in resp.json()["detail"]
+    _assert_no_github_writes(mock)
+
+
+def test_read_only_analysis_needs_no_api_key(api_client, monkeypatch):
+    """auto_push=false never writes, so it keeps working without a key."""
+    mock = _mock_ops_client(has_token=True)
+    monkeypatch.setattr(su_router_module, "gh_ops_client", mock)
+
+    resp = api_client.post(
+        "/v1/github/suggest-upgrades",
+        json={"repo": "org/repo", "auto_push": False},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["pr_url"] is None
+    mock.create_branch.assert_not_called()
+    mock.create_pull_request.assert_not_called()
