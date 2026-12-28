@@ -1,9 +1,10 @@
 """FastAPI router for the suggest-upgrades feature (prefix: /v1/github)."""
 from __future__ import annotations
 
+import hmac
 import time
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Header, HTTPException
 
 from able_to_answer.core.config import settings
 from able_to_answer.core.logging import logger
@@ -19,8 +20,33 @@ router = APIRouter(prefix="/v1/github", tags=["suggest-upgrades"])
 gh_ops_client = GitHubOpsClient(token=settings.github_token)
 
 
+def _require_push_auth(api_key: str | None) -> None:
+    """Refuse a write request unless the caller sent the configured API key.
+
+    Fails closed: if ``ATA_API_KEY`` is not set on the server, no caller can
+    trigger a push, whatever they send.
+    """
+    expected = settings.api_key
+    if not expected:
+        logger.warning("suggest_upgrades: auto_push refused, ATA_API_KEY not configured")
+        raise HTTPException(
+            status_code=503,
+            detail="auto_push is disabled: ATA_API_KEY is not configured on the server.",
+        )
+    if not api_key or not hmac.compare_digest(api_key.encode(), expected.encode()):
+        logger.warning("suggest_upgrades: auto_push refused, missing or wrong API key")
+        raise HTTPException(
+            status_code=401,
+            detail="auto_push requires a valid X-API-Key header.",
+            headers={"WWW-Authenticate": "ApiKey"},
+        )
+
+
 @router.post("/suggest-upgrades", response_model=SuggestUpgradesResponse)
-def suggest_upgrades(req: SuggestUpgradesRequest) -> SuggestUpgradesResponse:
+def suggest_upgrades(
+    req: SuggestUpgradesRequest,
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+) -> SuggestUpgradesResponse:
     """Analyse a GitHub repository and propose up to 5 actionable enhancements.
 
     When ``auto_push`` is ``true`` the endpoint also:
@@ -31,7 +57,12 @@ def suggest_upgrades(req: SuggestUpgradesRequest) -> SuggestUpgradesResponse:
 
     A GitHub token (``ATA_GITHUB_TOKEN``) with ``contents:write`` and
     ``pull-requests:write`` permissions is required for ``auto_push=true``.
+    The caller must also send ``X-API-Key`` matching ``ATA_API_KEY``; without
+    it the request is refused before any GitHub call is made.
     """
+    if req.auto_push:
+        _require_push_auth(x_api_key)
+
     owner, repo_name = req.repo.split("/", 1)
 
     # ── Step 1: fetch optional manifest for smarter suggestions ─────────────

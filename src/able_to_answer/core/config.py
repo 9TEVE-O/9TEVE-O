@@ -12,6 +12,9 @@ class Settings:
     max_context_chunks: int = int(os.getenv("ATA_MAX_CONTEXT_CHUNKS", "6"))
     max_answer_chars: int = int(os.getenv("ATA_MAX_ANSWER_CHARS", "1800"))
     github_token: str | None = os.getenv("ATA_GITHUB_TOKEN")
+    # Shared secret callers must send (X-API-Key header) before the API will
+    # push branches or open PRs. Unset or empty means those writes are refused.
+    api_key: str | None = os.getenv("ATA_API_KEY") or None
 
     def __post_init__(self) -> None:
         if self.chunk_size_chars <= 0:
